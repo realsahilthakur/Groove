@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101518">
+<title>Groove — Vinyl Player</title>
+<meta name="description" content="Spin records, browse your library and control Spotify Connect in a personal vinyl player.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="preload" as="image" href="assets/grooves.webp">
+<link rel="preload" as="font" type="font/woff" href="assets/dm-700Bold.woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<div class="atmosphere" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+ <div class="brand"><img src="assets/logo.svg" width="37" height="37" alt="">Groove</div>
+ <div class="head-actions">
+  <button id="connect" class="pill" type="button"><i data-icon="spotify"></i><span>Connect Spotify</span></button>
+  <div class="divider"></div>
+  <button class="icon" id="settings" aria-label="Player settings" title="Player settings"><i data-icon="gear"></i></button>
+  <button class="icon" id="full" aria-label="Enter fullscreen" title="Enter fullscreen"><i data-icon="full"></i></button>
+ </div>
+</header>
+<main>
+ <section class="stage" aria-label="Record player">
+  <div class="table">
+   <button id="record" aria-label="Play record">
+    <span class="surface"></span>
+    <span id="rotor">
+     <svg class="dust" viewBox="0 0 500 500" aria-hidden="true" fill="none" stroke="white">
+      <circle cx="250" cy="250" r="238" stroke-width=".6" stroke-dasharray="70 110 50 200 12 170"/>
+      <circle cx="250" cy="250" r="103" stroke-width=".6" stroke-dasharray="30 340 28 70 80 90"/>
+      <path d="M81 171l-7-3M52 323l-6 2m50 31 3-1m294-179 7-4m-13 225-4-7" stroke-width=".75"/>
+     </svg>
+     <span class="label"><img id="art" alt="" src="assets/art-0.webp"></span>
+    </span>
+    <span class="pin"></span>
+   </button>
+   <div class="arm" aria-hidden="true">
+<svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="silver">
+    <stop stop-color="#414449"/><stop offset=".07" stop-color="#969899"/><stop offset=".16" stop-color="#f9f7ef"/><stop offset=".24" stop-color="#fcfcfa"/>
+    <stop offset=".31" stop-color="#b3b7bb"/><stop offset=".46" stop-color="#7a8187"/><stop offset=".54" stop-color="#53575e"/><stop offset=".67" stop-color="#b5b5b6"/><stop offset=".83" stop-color="#e3e1dc"/><stop offset=".9" stop-color="#a3a4a5"/><stop offset=".97" stop-color="#393a3c"/><stop offset="1" stop-color="#101115"/>
+  </linearGradient>
+  <linearGradient id="black">
+    <stop stop-color="#050709"/><stop offset=".07" stop-color="#191b20"/><stop offset=".17" stop-color="#636469"/><stop offset=".26" stop-color="#464749"/><stop offset=".43" stop-color="#27282c"/><stop offset=".72" stop-color="#101115"/><stop offset=".93" stop-color="#050607"/><stop offset="1" stop-color="#242629"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" x2=".9" y1="0" y2="1">
+    <stop stop-color="white"/><stop offset=".24" stop-color="#afb6b7"/><stop offset=".45" stop-color="#646870"/><stop offset=".54" stop-color="#2b2c30"/><stop offset=".85" stop-color="#949698"/><stop offset="1" stop-color="#26282b"/>
+  </linearGradient>
+  <radialGradient id="dial" cx=".3" cy=".2" r=".78"><stop stop-color="#474849"/><stop offset=".35" stop-color="#25272c"/><stop offset="1" stop-color="#06070a"/></radialGradient>
+  <linearGradient id="orange" x2="0.4" y2="1"><stop stop-color="#ec4714"/><stop offset=".55" stop-color="#ff7938"/><stop offset=".88" stop-color="#f44408"/><stop offset="1" stop-color="#942700"/></linearGradient>
+  <pattern id="knurl" width="2.5" height="3" patternUnits="userSpaceOnUse"><path d="M0 0H3" stroke="#030404" stroke-width="1.6"/><path d="M0 .9H3" stroke="white" opacity=".32" stroke-width=".5"/></pattern>
+  <g id="screw">
+   <circle r="4" fill="#000"/><circle r="3.2" fill="url(#metal)" stroke="#aaa" stroke-width=".35"/>
+   <path d="M-2 1.7 2-1.7" stroke="#131417" stroke-width="1.5"/>
+  </g>
+  <path id="shaft" d="M535 91 L519.7 237 Q517.2 260 503.7 277 L465 325"/>
+ </defs>
+ <circle cx="535" cy="96" r="49" fill="#000" opacity=".5"/>
+ <circle cx="535" cy="94" r="48" fill="url(#metal)" stroke="#08080a" stroke-width="1.5"/>
+ <circle cx="535" cy="94" r="45.8" fill="#191b1c" stroke="#161618" stroke-width="1"/>
+ <circle cx="535" cy="94" r="43.2" fill="url(#dial)" stroke="#84868a" stroke-width=".75"/>
+ <circle cx="535" cy="94" r="39" stroke="#0c0d10" stroke-width="4"/>
+ <circle cx="535" cy="94" r="36" stroke="#e7e7e7" stroke-opacity=".8" stroke-width="4" stroke-dasharray=".85 5.43"/>
+ <circle cx="535" cy="94" r="33" fill="url(#metal)" stroke="#000" stroke-width="2"/>
+ <circle cx="535" cy="94" r="30" fill="#0f1014"/>
+ <use href="#screw" x="503" y="68"/><use href="#screw" x="567" y="120"/>
+ <g id="moving">
+   <g transform="rotate(6 535 94)">
+     <rect x="524" y="15" width="22" height="94" rx="3" fill="url(#silver)" stroke="#16181b"/>
+     <rect x="515" y="10" width="40" height="38" rx="5" fill="url(#black)" stroke="#060709"/>
+     <rect x="515" y="12" width="40" height="19" rx="2" fill="url(#knurl)"/>
+     <rect x="515" y="32" width="40" height="10" rx="1" fill="url(#silver)" stroke="#0d0d0e"/>
+     <rect x="516" y="44" width="38" height="5" rx="1" fill="url(#black)"/>
+     <rect x="520" y="51" width="30" height="4" rx="1" fill="url(#silver)"/>
+   </g>
+   <use href="#shaft" stroke="#0a0b0d" stroke-width="17"/>
+   <use href="#shaft" stroke="#626467" stroke-width="15.6"/>
+   <use href="#shaft" stroke="#a6a6a5" stroke-width="14"/>
+   <use href="#shaft" stroke="#e2e3e3" stroke-width="10.7" transform="translate(-1 -.3)"/>
+   <use href="#shaft" stroke="#8a8e91" stroke-width="8.8" transform="translate(1 .3)"/>
+   <use href="#shaft" stroke="#595c62" stroke-width="4.5" transform="translate(1.6 1)"/>
+   <use href="#shaft" stroke="#383c41" stroke-width="2" transform="translate(2.7 1.5)"/>
+   <use href="#shaft" stroke="#fafaf8" stroke-width="3.5" transform="translate(-4 -1.6)"/>
+   <use href="#shaft" stroke="#e4e4e4" stroke-width="1.8" transform="translate(5.4 2.7)"/>
+   <g transform="rotate(6 535 94)">
+     <rect x="524" y="112" width="22" height="39" rx="2" fill="url(#black)" stroke="#050506"/>
+     <rect x="525" y="126" width="20" height="6" fill="url(#silver)"/>
+     <rect x="525" y="137" width="20" height="12" fill="url(#knurl)"/>
+     <rect x="526" y="151" width="18" height="5" rx="1" fill="url(#silver)"/>
+     <rect x="502" y="84" width="66" height="21" rx="4" fill="url(#metal)" stroke="black"/>
+     <rect x="501" y="82" width="7" height="25" rx="2" fill="url(#black)"/>
+     <rect x="562" y="82" width="7" height="25" rx="2" fill="url(#black)"/>
+     <circle cx="535" cy="94" r="26" fill="url(#metal)" stroke="#131516" stroke-width="2"/>
+     <circle cx="535" cy="94" r="23" fill="url(#dial)" stroke="#0b0c0f" stroke-width="2"/>
+     <circle cx="535" cy="94" r="18" fill="#101013" stroke="#4c4d4f"/>
+     <circle cx="535" cy="94" r="14" fill="url(#metal)" stroke="#030507"/>
+     <circle cx="535" cy="94" r="12" fill="url(#dial)" stroke="black"/>
+     <circle cx="535" cy="94" r="6.8" fill="url(#metal)"/>
+     <circle cx="535" cy="94" r="4.6" fill="#15161b"/>
+     <path d="M535 70V76" stroke="#fefefe" stroke-width="2"/>
+   </g>
+   <g transform="translate(479 307) rotate(39)">
+     <rect x="-10" y="-19" width="20" height="21" rx="2" fill="url(#black)" stroke="#060709"/>
+     <rect x="-10" y="-18" width="20" height="14" fill="url(#knurl)"/>
+     <rect x="-9" y="-2" width="18" height="7" fill="url(#silver)"/>
+     <path d="M10 15 C32 16 26 25 46 25" stroke="#0a0c0e" stroke-width="6" stroke-linecap="round"/>
+     <path d="M10 13.5 C32 14.5 26 23.5 46 23.5" stroke="#aaa" stroke-width="1" stroke-linecap="round"/>
+     <rect x="-12" y="32" width="24" height="24" rx="3" fill="url(#orange)" stroke="#180b07"/>
+     <path d="M-9 3H9L15 12V44L12 49H-12L-15 44V12Z" fill="url(#black)" stroke="#08090a" stroke-width="1.5"/>
+     <rect x="-11" y="9" width="22" height="35" rx="2" fill="url(#dial)" stroke="#555658" stroke-width=".65"/>
+     <path d="M-7 16H7M-7 20H7M-7 24H7" stroke="#0e0f12" stroke-width="2"/>
+     <use href="#screw" x="-5" y="35"/><use href="#screw" x="5" y="35"/>
+     <path d="M-9 51H9" stroke="#ff9556"/>
+   </g>
+ </g>
+</svg>
+   </div>
+  </div>
+  <div class="now">
+   <div class="eyebrow"><span class="meter" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span id="status">Now playing</span></div>
+   <div class="metadata">
+    <div class="copy" aria-live="polite" aria-atomic="true">
+     <h1><a id="title">Afterglow</a></h1>
+     <div class="byline"><a id="artist">Kairo</a><span id="dot">·</span><a id="album">Pacific Drift</a></div>
+    </div>
+    <button class="icon" id="like" title="Save track" aria-label="Save track"><i data-icon="plus"></i></button>
+   </div>
+   <div class="timeline">
+    <input type="range" id="seek" min="0" max="44" step=".1" value="14" aria-label="Seek" style="--pct:31.8%">
+    <div class="times"><span id="elapsed">0:14</span><span id="duration">0:44</span></div>
+   </div>
+   <div class="transport">
+    <button class="icon minor" id="shuffle" title="Shuffle" aria-label="Shuffle" aria-pressed="false"><i data-icon="shuffle"></i></button>
+    <button class="icon skip" id="prev" title="Previous" aria-label="Previous track"><i data-icon="prev"></i></button>
+    <button id="play" title="Play" aria-label="Play"><i data-icon="play"></i></button>
+    <button class="icon skip" id="next" title="Next" aria-label="Next track"><i data-icon="next"></i></button>
+    <button class="icon minor" id="repeat" title="Repeat off" aria-label="Repeat off" aria-pressed="false"><i data-icon="repeat"></i></button>
+   </div>
+   <div class="output">
+    <button id="device" title="Choose playback device" aria-label="Choose playback device"><i data-icon="computer"></i><span>This browser</span><i data-icon="down"></i></button>
+    <div class="volume"><button class="icon" id="mute" title="Mute" aria-label="Mute"><i data-icon="volume"></i></button><input type="range" id="volume" min="0" max="100" value="72" style="--pct:72%" aria-label="Volume"></div>
+   </div>
+  </div>
+ </section>
+ <section class="shelf" aria-label="Music library">
+   <div class="shelf-head">
+    <div class="tabs" role="tablist" aria-label="Your library">
+     <button role="tab" id="recent" aria-selected="true" aria-controls="collection">Recently played</button>
+     <button role="tab" id="playlists" aria-selected="false" aria-controls="collection">Playlists</button>
+     <button role="tab" id="albums" aria-selected="false" aria-controls="collection">Albums</button>
+    </div>
+    <div class="pagination">
+     <button id="back" aria-label="Scroll left" disabled><i data-icon="left"></i></button>
+     <button id="forward" aria-label="Scroll right"><i data-icon="right"></i></button>
+    </div>
+   </div>
+   <div class="row" id="collection" role="tabpanel" aria-labelledby="recent"></div>
+ </section>
+</main>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="modal-head"><h2 id="modalTitle"></h2><button class="icon" id="close" title="Close" aria-label="Close"><i data-icon="x"></i></button></div>
+ <div id="body"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<audio preload="metadata" id="audio" src="assets/sample-0.mp3"></audio>
+</body></html>

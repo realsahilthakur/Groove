@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.openai/
+.sites-runtime/

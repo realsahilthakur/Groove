@@ -1,0 +1,14 @@
+{
+  "name": "groove-vinyl-player",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser turntable for Spotify with a built-in demo collection.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "dev": "node tools/serve.mjs",
+    "test": "node --test",
+    "texture": "node tools/press.mjs"
+  }
+}
