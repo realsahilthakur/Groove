@@ -57,7 +57,7 @@ function progress(v=time()){
  $('moving').style.setProperty('--ang',deg+'deg');
 }
 const motor=$('rotor').animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],
- {duration:1800,iterations:Infinity});
+ {duration:3000,iterations:Infinity});
 motor.pause();
 function renderMotor(){
  document.body.classList.toggle('playing',playing);
